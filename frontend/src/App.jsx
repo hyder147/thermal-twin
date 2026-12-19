@@ -4,10 +4,14 @@ const API = 'http://localhost:8082/api'
 export default function App() {
   const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
   const [result, setResult] = useState(null)
+  const [satellite, setSatellite] = useState(null)
   async function simulate(nextForm = form) {
     const r = await fetch(API + '/simulate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(nextForm) })
     setResult(await r.json())
   }
+  useEffect(() => {
+    fetch(API + '/satellite?homeSizeSqFt=' + form.homeSizeSqFt).then(r=>r.json()).then(setSatellite).catch(()=>{})
+  }, [form.homeSizeSqFt])
   useEffect(() => {
     fetch(API + '/weather').then(r=>r.json()).then(w=>{
       const temps = w.hourly?.temperature_2m?.slice(0,24) || []
@@ -46,6 +50,12 @@ export default function App() {
           <section><small>Solar waste meter</small><h2>{result.hours.reduce((a,h)=>a+Math.max(0,h.solarKwh),0).toFixed(1)} kWh</h2><p>Solar generated today — use it, don't export cheap</p></section>
           <section><small>Comfort score</small><h2>{Math.max(70,100-Math.round(Math.abs(result.hours[20].indoorTwinC-26)*8))}/100</h2><p>Twin evening comfort while saving</p></section>
         </div>
+        {satellite && <section><h2>Satellite roof twin</h2>
+          <div className="row"><span>Estimated roof</span><b>{satellite.estimatedRoofSqFt} sq ft</b></div>
+          <div className="row"><span>Max solar on roof</span><b>{satellite.maxSolarKwOnRoof} kW</b></div>
+          <div className="row"><span>Shade risk</span><b>{satellite.shadeRisk}</b></div>
+          <div className="row"><span>Location</span><b>{satellite.latitude}, {satellite.longitude}</b></div>
+        </section>}
         <section><h2>Home Twin heat map</h2>
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(130px,1fr))',gap:12}}>
             {[['Living',0],['Bedroom 1',-0.6],['Bedroom 2',0.4],['Kitchen',1.2],['Roof',6],['Solar roof',-2]].map(([name,delta])=>{
