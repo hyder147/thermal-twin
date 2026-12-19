@@ -35,12 +35,12 @@ export default function AuthPanel({ api }) {
       if (!r.ok) throw new Error(data.error || 'Something went wrong')
       localStorage.setItem('tt_token', data.token)
       localStorage.setItem('tt_user', JSON.stringify(data.user))
-      setUser(data.user); setPassword('')
+      setUser(data.user); setPassword(''); window.dispatchEvent(new Event('tt-auth'))
     } catch (err) { setError(err.message) } finally { setBusy(false) }
   }
 
   function logout() {
-    localStorage.removeItem('tt_token'); localStorage.removeItem('tt_user'); setUser(null)
+    localStorage.removeItem('tt_token'); localStorage.removeItem('tt_user'); setUser(null); window.dispatchEvent(new Event('tt-auth'))
   }
 
   if (user) return (
