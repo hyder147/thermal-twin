@@ -3,6 +3,7 @@ import './App.css'
 import AuthPanel from './AuthPanel'
 import PricingPanel from './PricingPanel'
 import MyHomePanel from './MyHomePanel'
+import ReportPanel from './ReportPanel'
 const API = '/api'
 export default function App() {
   const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
@@ -35,6 +36,7 @@ export default function App() {
       <AuthPanel api={API} />
       <PricingPanel api={API} />
       <MyHomePanel api={API} form={form} />
+      <ReportPanel api={API} form={form} result={result} satellite={satellite} />
       <section>
         <label>Outdoor peak °C: {form.outdoorPeakC}</label>
         <input type="range" min="20" max="50" value={form.outdoorPeakC} onChange={e=>update('outdoorPeakC',e.target.value)} />
