@@ -60,8 +60,8 @@ public class SimulationController {
         }
         double dailySaving = totalNormal - totalTwin;
         return Map.of(
-            "dailyCostNormalRs", round(totalNormal),
-            "dailyCostTwinRs", round(totalTwin),
+            "dailyCostNormalRs", round(Math.max(0,totalNormal)),
+            "dailyCostTwinRs", round(Math.max(0,totalTwin)),
             "dailySavingRs", round(dailySaving),
             "monthlySavingRs", round(dailySaving * 30),
             "schedule", List.of(
