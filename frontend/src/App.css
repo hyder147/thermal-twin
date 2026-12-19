@@ -1,0 +1,7 @@
+body{margin:0;font-family:system-ui,sans-serif;background:#0f1115;color:#e8eaf2}
+.app{max-width:900px;margin:0 auto;padding:32px 20px} h1{font-size:42px;margin:0}.sub{color:#9aa3b8}
+section{background:#171a22;border:1px solid #262b3a;border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;margin:14px 0 6px;color:#c7cede} input[type=range]{width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cards section{margin:0}.save{border-color:#2f9e6e}.save h2{color:#4ade80}
+.row{display:flex;gap:16px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #262b3a;color:#dbe1ee}

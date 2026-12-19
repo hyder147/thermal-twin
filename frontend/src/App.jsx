@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react'
+import './App.css'
+const API = 'http://localhost:8082/api'
+export default function App() {
+  const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
+  const [result, setResult] = useState(null)
+  async function simulate(nextForm = form) {
+    const r = await fetch(API + '/simulate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(nextForm) })
+    setResult(await r.json())
+  }
+  useEffect(() => { simulate() }, [])
+  function update(key, value) {
+    const next = { ...form, [key]: Number(value) }
+    setForm(next); simulate(next)
+  }
+  return (
+    <div className="app">
+      <h1>Thermal Twin</h1>
+      <p className="sub">Your home heat, solar, and bill — simulated before you spend.</p>
+      <section>
+        <label>Outdoor peak °C: {form.outdoorPeakC}</label>
+        <input type="range" min="30" max="50" value={form.outdoorPeakC} onChange={e=>update('outdoorPeakC',e.target.value)} />
+        <label>Solar kW: {form.solarKw}</label>
+        <input type="range" min="0" max="15" value={form.solarKw} onChange={e=>update('solarKw',e.target.value)} />
+        <label>AC count: {form.acCount}</label>
+        <input type="range" min="1" max="6" value={form.acCount} onChange={e=>update('acCount',e.target.value)} />
+        <label>Home size sq ft: {form.homeSizeSqFt}</label>
+        <input type="range" min="600" max="4000" step="100" value={form.homeSizeSqFt} onChange={e=>update('homeSizeSqFt',e.target.value)} />
+      </section>
+      {result && <>
+        <div className="cards">
+          <section><small>Normal day</small><h2>Rs {result.dailyCostNormalRs}</h2></section>
+          <section><small>With Twin plan</small><h2>Rs {result.dailyCostTwinRs}</h2></section>
+          <section className="save"><small>Monthly saving</small><h2>Rs {result.monthlySavingRs}</h2></section>
+        </div>
+        <section><h2>Today schedule</h2>
+          {result.schedule.map((s,i)=><div key={i} className="row">{s}</div>)}
+        </section>
+        <section><h2>Hour by hour</h2>
+          <div className="table">
+            {result.hours.map(h=>(
+              <div key={h.hour} className="row">
+                <span>{h.hour}:00</span><span>Out {h.outdoorC}°C</span>
+                <span>Normal {h.indoorNormalC}°C</span><span>Twin {h.indoorTwinC}°C</span>
+                <span>Solar {h.solarKwh} kWh</span><span>Rs {h.costNormalRs} → {h.costTwinRs}</span>
+              </div>))}
+          </div>
+        </section>
+      </>}
+    </div>
+  )
+}
