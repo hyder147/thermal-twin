@@ -67,6 +67,30 @@ export default function App() {
           </svg>
           <div className="row"><span style={{color:'#f97316'}}>Outdoor</span><span style={{color:'#38bdf8'}}>Normal indoor</span><span style={{color:'#4ade80'}}>Twin indoor</span></div>
         </section>
+        <section><h2>Device control</h2>
+          {[
+            ['Living AC','Pre-cool 10 AM-3 PM, coast 6-10 PM','Smart AC / IR'],
+            ['Washing machine','Run 12 PM solar time','Smart plug'],
+            ['Water pump','Run 1 PM solar time','Smart plug'],
+            ['Geyser','Heat 2 PM, avoid peak','Smart plug'],
+            ['Solar battery','Charge noon, discharge 6-10 PM','Inverter API'],
+            ['Fridge','Monitor only, never auto-off','Safety locked'],
+          ].map(([name,plan,via])=>(
+            <div key={name} className="row"><b>{name}</b><span>{plan}</span><span>{via}</span></div>
+          ))}
+        </section>
+        <section><h2>What-if upgrades</h2>
+          <div className="row"><span>Add 2 kW solar</span><b>Payback ~18-24 months</b></div>
+          <div className="row"><span>Inverter AC upgrade</span><b>Save ~25-35% AC cost</b></div>
+          <div className="row"><span>Roof insulation / reflective paint</span><b>Indoor -2 to -4°C peak</b></div>
+          <div className="row"><span>Battery 5 kWh</span><b>Peak shaving, load-shedding backup</b></div>
+        </section>
+        <section><h2>Smart alerts</h2>
+          <div className="row">Peak tariff starts 6 PM — coast mode ready</div>
+          <div className="row">Solar surplus at noon — run washing/pump</div>
+          <div className="row">AC usage higher than normal — service check suggested</div>
+          <div className="row">Sleep mode: comfort first, saving second</div>
+        </section>
         <section><h2>Today schedule</h2>
           {result.schedule.map((s,i)=><div key={i} className="row">{s}</div>)}
         </section>
