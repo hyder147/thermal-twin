@@ -41,6 +41,21 @@ export default function App() {
           <section><small>With Twin plan</small><h2>Rs {result.dailyCostTwinRs}</h2></section>
           <section className="save"><small>Monthly saving</small><h2>Rs {result.monthlySavingRs}</h2></section>
         </div>
+        <div className="cards">
+          <section><small>Bill shock predictor</small><h2>Rs {Math.round(result.dailyCostNormalRs*30).toLocaleString()}</h2><p>Projected month bill, normal use</p></section>
+          <section><small>Solar waste meter</small><h2>{result.hours.reduce((a,h)=>a+Math.max(0,h.solarKwh),0).toFixed(1)} kWh</h2><p>Solar generated today — use it, don't export cheap</p></section>
+          <section><small>Comfort score</small><h2>{Math.max(70,100-Math.round(Math.abs(result.hours[20].indoorTwinC-26)*8))}/100</h2><p>Twin evening comfort while saving</p></section>
+        </div>
+        <section><h2>Home Twin heat map</h2>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(130px,1fr))',gap:12}}>
+            {[['Living',0],['Bedroom 1',-0.6],['Bedroom 2',0.4],['Kitchen',1.2],['Roof',6],['Solar roof',-2]].map(([name,delta])=>{
+              const t=result.hours[14].indoorTwinC+delta
+              const bg=t>32?'#ef4444':t>28?'#f97316':t>25?'#eab308':'#22c55e'
+              return <div key={name} style={{background:bg+'33',border:`1px solid ${bg}`,borderRadius:16,padding:16}}>
+                <b>{name}</b><div style={{fontSize:28}}>{t.toFixed(1)}°C</div></div>
+            })}
+          </div>
+        </section>
         <section><h2>Temperature curve</h2>
           <svg viewBox="0 0 720 220" style={{width:'100%',height:220}}>
             <polyline fill="none" stroke="#f97316" strokeWidth="3"
