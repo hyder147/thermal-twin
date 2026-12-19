@@ -8,7 +8,15 @@ export default function App() {
     const r = await fetch(API + '/simulate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(nextForm) })
     setResult(await r.json())
   }
-  useEffect(() => { simulate() }, [])
+  useEffect(() => {
+    fetch(API + '/weather').then(r=>r.json()).then(w=>{
+      const temps = w.hourly?.temperature_2m?.slice(0,24) || []
+      if (temps.length) {
+        const peak = Math.round(Math.max(...temps))
+        setForm(f=>{ const next={...f,outdoorPeakC:peak}; simulate(next); return next })
+      } else simulate()
+    }).catch(()=>simulate())
+  }, [])
   function update(key, value) {
     const next = { ...form, [key]: Number(value) }
     setForm(next); simulate(next)
@@ -33,6 +41,17 @@ export default function App() {
           <section><small>With Twin plan</small><h2>Rs {result.dailyCostTwinRs}</h2></section>
           <section className="save"><small>Monthly saving</small><h2>Rs {result.monthlySavingRs}</h2></section>
         </div>
+        <section><h2>Temperature curve</h2>
+          <svg viewBox="0 0 720 220" style={{width:'100%',height:220}}>
+            <polyline fill="none" stroke="#f97316" strokeWidth="3"
+              points={result.hours.map((h,i)=>`${i*31},${200-(h.outdoorC-20)*6}`).join(' ')} />
+            <polyline fill="none" stroke="#38bdf8" strokeWidth="3"
+              points={result.hours.map((h,i)=>`${i*31},${200-(h.indoorNormalC-20)*6}`).join(' ')} />
+            <polyline fill="none" stroke="#4ade80" strokeWidth="3"
+              points={result.hours.map((h,i)=>`${i*31},${200-(h.indoorTwinC-20)*6}`).join(' ')} />
+          </svg>
+          <div className="row"><span style={{color:'#f97316'}}>Outdoor</span><span style={{color:'#38bdf8'}}>Normal indoor</span><span style={{color:'#4ade80'}}>Twin indoor</span></div>
+        </section>
         <section><h2>Today schedule</h2>
           {result.schedule.map((s,i)=><div key={i} className="row">{s}</div>)}
         </section>
