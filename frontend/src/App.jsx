@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import AuthPanel from './AuthPanel'
 import PricingPanel from './PricingPanel'
-const API = 'http://localhost:8082/api'
+const API = '/api'
 export default function App() {
   const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
   const [result, setResult] = useState(null)
@@ -35,7 +35,7 @@ export default function App() {
       <PricingPanel api={API} />
       <section>
         <label>Outdoor peak °C: {form.outdoorPeakC}</label>
-        <input type="range" min="30" max="50" value={form.outdoorPeakC} onChange={e=>update('outdoorPeakC',e.target.value)} />
+        <input type="range" min="20" max="50" value={form.outdoorPeakC} onChange={e=>update('outdoorPeakC',e.target.value)} />
         <label>Solar kW: {form.solarKw}</label>
         <input type="range" min="0" max="15" value={form.solarKw} onChange={e=>update('solarKw',e.target.value)} />
         <label>AC count: {form.acCount}</label>
