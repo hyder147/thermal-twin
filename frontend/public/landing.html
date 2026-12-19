@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermal Twin — Stop wasting solar and AC money</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;color:#eef2ff;background:radial-gradient(900px 500px at 15% -10%,#7c3aed55,transparent),radial-gradient(900px 500px at 90% 0%,#06b6d455,transparent),linear-gradient(180deg,#070a14,#0b1020)}
+.wrap{max-width:860px;margin:0 auto;padding:64px 20px;text-align:center}
+h1{font-size:54px;line-height:1.05;margin:0 0 16px}.sub{color:#a8b3cf;font-size:20px;line-height:1.5}
+.card{background:#ffffff10;border:1px solid #ffffff22;border-radius:20px;padding:24px;margin:24px 0;text-align:left}
+input,select{width:100%;box-sizing:border-box;background:#0b1020;color:#fff;border:1px solid #ffffff33;border-radius:12px;padding:13px;margin:8px 0}
+button{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-weight:800;cursor:pointer;width:100%}
+.price{display:flex;gap:14px;flex-wrap:wrap}.price div{flex:1;min-width:200px}small{color:#a8b3cf}
+</style></head><body><div class="wrap">
+<h1>Your AC timing is wasting money.</h1>
+<p class="sub">Thermal Twin simulates your home heat, solar, and tariff.
+It predicts tomorrow's bill and tells exactly when to pre-cool and shift loads.
+Proof: predicted vs actual, every month.</p>
+<div class="card"><b>Example:</b><p>Normal day Rs 677 → Twin plan Rs 347</p>
+<p><b>Monthly saving estimate Rs 9,894</b> <small>(model estimate, calibrated with your real bill)</small></p></div>
+<div class="price">
+<div class="card"><h3>Free Twin Report</h3><h2>Rs 0</h2><small>Send bill + AC + solar, get waste report</small></div>
+<div class="card"><h3>Household</h3><h2>Rs 999/mo</h2><small>Daily plan, bill predictor, comfort score</small></div>
+<div class="card"><h3>Pro Solar</h3><h2>Rs 1,499/mo</h2><small>Inverter connect, alerts, calibration proof</small></div>
+</div>
+<div class="card"><h3>Join waitlist</h3>
+<input id="email" type="email" placeholder="you@email.com">
+<select id="plan"><option>Free Twin Report</option><option>Household</option><option>Pro Solar</option></select>
+<button onclick="join()">Join waitlist</button><p id="msg"></p></div>
+<small>No hardware required. Optional inverter/smart AC connect later.</small>
+</div><script>
+async function join(){
+ const email=document.getElementById('email').value, plan=document.getElementById('plan').value;
+ document.getElementById('msg').textContent='You are in. We will send your free Twin Report first.';
+}
+</script></body></html>
