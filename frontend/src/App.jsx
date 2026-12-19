@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import AuthPanel from './AuthPanel'
 const API = 'http://localhost:8082/api'
 export default function App() {
   const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
@@ -29,6 +30,7 @@ export default function App() {
     <div className="app">
       <h1>Thermal Twin</h1>
       <p className="sub">Your home heat, solar, and bill — simulated before you spend.</p>
+      <AuthPanel api={API} />
       <section>
         <label>Outdoor peak °C: {form.outdoorPeakC}</label>
         <input type="range" min="30" max="50" value={form.outdoorPeakC} onChange={e=>update('outdoorPeakC',e.target.value)} />
