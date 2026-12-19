@@ -43,12 +43,12 @@ export default function App() {
       </section>
       {result && <>
         <div className="cards">
-          <section><small>Normal day</small><h2>Rs {result.dailyCostNormalRs}</h2></section>
-          <section><small>With Twin plan</small><h2>Rs {result.dailyCostTwinRs}</h2></section>
+          <section><small>Normal day</small><h2>{result.dailyCostNormalRs < 0 ? 'Rs ' + Math.abs(result.dailyCostNormalRs) + ' credit' : 'Rs ' + result.dailyCostNormalRs}</h2></section>
+          <section><small>With Twin plan</small><h2>{result.dailyCostTwinRs < 0 ? 'Rs ' + Math.abs(result.dailyCostTwinRs) + ' credit' : 'Rs ' + result.dailyCostTwinRs}</h2></section>
           <section className="save"><small>Monthly saving</small><h2>Rs {result.monthlySavingRs}</h2></section>
         </div>
         <div className="cards">
-          <section><small>Bill shock predictor</small><h2>Rs {Math.round(result.dailyCostNormalRs*30).toLocaleString()}</h2><p>Projected month bill, normal use</p></section>
+          <section><small>Bill shock predictor</small><h2>Rs {Math.round(Math.max(0,result.dailyCostNormalRs)*30).toLocaleString()}</h2><p>Projected month bill, normal use</p></section>
           <section><small>Solar waste meter</small><h2>{result.hours.reduce((a,h)=>a+Math.max(0,h.solarKwh),0).toFixed(1)} kWh</h2><p>Solar generated today — use it, don't export cheap</p></section>
           <section><small>Comfort score</small><h2>{Math.max(70,100-Math.round(Math.abs(result.hours[20].indoorTwinC-26)*8))}/100</h2><p>Twin evening comfort while saving</p></section>
         </div>
