@@ -14,6 +14,9 @@ import BillUploadPanel from './BillUploadPanel'
 import WhatsAppPlanPanel from './WhatsAppPlanPanel'
 import ProofPanel from './ProofPanel'
 import UrduVoicePanel from './UrduVoicePanel'
+import PaymentPanel from './PaymentPanel'
+import HeroPanel from './HeroPanel'
+import AdminPanel from './AdminPanel'
 const API = '/api'
 export default function App() {
   const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
@@ -53,8 +56,8 @@ export default function App() {
         {[['home','Home'],['plan','Plan'],['devices','Devices'],['reports','Reports'],['account','Account']].map(([id,label])=>
           <button key={id} className={page===id?'tab active':'tab'} onClick={()=>setPage(id)}>{label}</button>)}
       </nav>
-      {page==='account' && <><AuthPanel api={API} /><PricingPanel api={API} /><MyHomePanel api={API} form={form} /></>}
-      {page==='home' && <><ModePanel mode={homeMode} onMode={changeMode} />{homeMode !== 'none' && <BluetoothPanel />}</>}
+      {page==='account' && <><AuthPanel api={API} /><PricingPanel api={API} /><PaymentPanel /><AdminPanel api={API} /><MyHomePanel api={API} form={form} /></>}
+      {page==='home' && <><HeroPanel result={result} form={form} /><ModePanel mode={homeMode} onMode={changeMode} />{homeMode !== 'none' && <BluetoothPanel />}</>}
       {page==='plan' && <><BillUploadPanel /><WhatsAppPlanPanel result={result} /><ProofPanel result={result} /><UrduVoicePanel result={result} /><BillCheckPanel api={API} result={result} /></>}
       {page==='devices' && <><ConnectDevicesPanel /><AutoHousePanel /></>}
       {page==='reports' && <ReportPanel api={API} form={form} result={result} satellite={satellite} />}

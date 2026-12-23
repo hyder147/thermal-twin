@@ -131,3 +131,12 @@ img,canvas,svg{max-width:100%}
   .tabs{top:auto}
 }
 .logo{object-fit:cover;background:transparent}
+
+.hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:26px;border-radius:28px;margin:16px 0;background:radial-gradient(circle at 85% 20%,#134e4a,transparent 45%),linear-gradient(135deg,#020617,#082f2e);border:1px solid #14b8a655;box-shadow:0 24px 60px #0008}
+.hero h2{font-size:clamp(34px,6vw,58px);margin:4px 0;line-height:1}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:#5eead4;font-weight:800;font-size:12px}
+.heroStats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.heroStats span{padding:8px 12px;border:1px solid #ffffff22;border-radius:999px;background:#ffffff0d}
+.heroOrb{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(#14b8a6,#38bdf8,#f97316,#14b8a6);color:#020617;font-weight:900;flex:0 0 auto}
+.heroOrb span{font-size:34px;line-height:1}
+@media(max-width:640px){.hero{padding:20px}.heroOrb{width:96px;height:96px}.heroOrb span{font-size:26px}}
