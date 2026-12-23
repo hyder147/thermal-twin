@@ -1,5 +1,6 @@
 import { useState } from 'react'
 export default function AdminPanel({api}){
+  if(!new URLSearchParams(location.search).has('admin')) return null
   const [open,setOpen]=useState(false)
   const [key,setKey]=useState('')
   const [reference,setReference]=useState('')
