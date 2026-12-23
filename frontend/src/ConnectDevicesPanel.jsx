@@ -14,12 +14,12 @@ export default function ConnectDevicesPanel(){
     setConnected(next); localStorage.setItem('tt-connected',JSON.stringify(next))
   }
   return <section className="card">
-    <h2>Connect Devices — Real Remote Control</h2>
+    <h2>Connect Devices - Real Remote Control</h2>
     <p>Simulator toggles only change numbers. Real on/off needs a connected device below.</p>
     <div className="grid">
       {TYPES.map(t=><div key={t.id} className="mini">
         <h3>{t.title}</h3><p>{t.desc}</p><p><b>{t.brand}</b></p>
-        <button onClick={()=>toggle(t.id)}>{connected[t.id]?'Connected (simulator) — Disconnect':'Connect'}</button>
+        <button onClick={()=>toggle(t.id)}>{connected[t.id]?'Connected (simulator) - Disconnect':'Connect'}</button>
         {connected[t.id] && <p>Next: link account to enable real control.</p>}
       </div>)}
     </div>

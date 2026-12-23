@@ -23,9 +23,9 @@ export default function ReportPanel({ api, form, result, satellite }) {
 
   function period() {
     const today = new Date(); today.setHours(0,0,0,0)
-    if (mode === 'hourly') return { label:'Hourly — next 24 hours', from: today, days: 1 }
-    if (mode === '7d') return { label:'Daily — next 7 days', from: today, days: 7 }
-    if (mode === '30d') return { label:'Daily — next 30 days', from: today, days: 30 }
+    if (mode === 'hourly') return { label:'Hourly - next 24 hours', from: today, days: 1 }
+    if (mode === '7d') return { label:'Daily - next 7 days', from: today, days: 7 }
+    if (mode === '30d') return { label:'Daily - next 30 days', from: today, days: 30 }
     const from = new Date(start + 'T00:00:00')
     const to = new Date(end + 'T00:00:00')
     let days = Math.round((to - from) / 86400000) + 1
@@ -147,7 +147,7 @@ export default function ReportPanel({ api, form, result, satellite }) {
   async function downloadPdf() {
     if (!result) { setMsg('Wait for results to load first.'); return }
     const win = window.open('', '_blank')
-    if (!win) { setMsg('Popup blocked — allow popups for this site, then try again.'); return }
+    if (!win) { setMsg('Popup blocked - allow popups for this site, then try again.'); return }
     const data = await collect()
     let body = ''; let inTable = false
     sections(data).forEach(row => {
@@ -171,10 +171,10 @@ export default function ReportPanel({ api, form, result, satellite }) {
       'table{border-collapse:collapse;width:100%;font-size:13px}td{border:1px solid #e5e7eb;padding:6px 8px}' +
       '@media print{button{display:none}}</style></head><body>' +
       '<button onclick="window.print()" style="padding:10px 16px;font-weight:700">Save as PDF / Print</button>' +
-      '<h1>Thermal Twin Report</h1><p>Your home heat, solar, and bill — simulated before you spend.</p>' +
+      '<h1>Thermal Twin Report</h1><p>Your home heat, solar, and bill - simulated before you spend.</p>' +
       body + '</body></html>')
     win.document.close()
-    setMsg('PDF report opened for the selected period — click Save as PDF / Print in that tab.')
+    setMsg('PDF report opened for the selected period - click Save as PDF / Print in that tab.')
   }
 
   return (
@@ -183,9 +183,9 @@ export default function ReportPanel({ api, form, result, satellite }) {
       <p style={{opacity:0.85, margin:0}}>Choose a time period, then download everything: summary, inputs, schedule, satellite roof, your home, rooms, devices and plan.</p>
       <div>
         <select style={input} value={mode} onChange={e=>setMode(e.target.value)}>
-          <option value="hourly">Hourly — next 24 hours</option>
-          <option value="7d">Daily — next 7 days</option>
-          <option value="30d">Daily — next 30 days</option>
+          <option value="hourly">Hourly - next 24 hours</option>
+          <option value="7d">Daily - next 7 days</option>
+          <option value="30d">Daily - next 30 days</option>
           <option value="custom">Custom dates</option>
         </select>
         {mode === 'custom' && <>

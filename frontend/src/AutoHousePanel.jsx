@@ -19,7 +19,7 @@ export default function AutoHousePanel(){
   const add=()=>{ if(!form.name.trim())return; setDevices([...devices,{...form,watts:Number(form.watts)}]); setForm({...form,name:''}) }
   const color=w=>w>=1000?'#ef4444':w>=500?'#f59e0b':'#22c55e'
   return <section className="card">
-    <h2>Auto House — Built From Your Devices</h2>
+    <h2>Auto House - Built From Your Devices</h2>
     <p>Add device + room once. House builds itself. Smart devices will auto-detect after account link.</p>
     <p><b>Total load now: {total} W</b></p>
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:12}}>

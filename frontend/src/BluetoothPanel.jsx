@@ -111,7 +111,7 @@ export default function BluetoothPanel() {
           {networks.length === 0 ? <p className="muted">Scanning…</p> : networks.map((n) => (
             <div className="row" key={n.ssid}><span>{n.ssid}</span><strong>{signal(n.rssi)} ({n.rssi} dBm)</strong></div>
           ))}
-          <p className="muted">Live solar, battery and load readings come through the inverter Wi-Fi/cloud link — Bluetooth here handles setup and status.</p>
+          <p className="muted">Live solar, battery and load readings come through the inverter Wi-Fi/cloud link - Bluetooth here handles setup and status.</p>
           <button onClick={async () => { bufferRef.current = ''; await send('get_all'); setTimeout(() => send('wifi_list'), 2500) }}>Refresh status</button>
         </>
       )}

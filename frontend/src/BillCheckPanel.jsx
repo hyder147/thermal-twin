@@ -37,7 +37,7 @@ export default function BillCheckPanel({ api, result }) {
 
   return (
     <section>
-      <h2>Bill check — teach your Twin</h2>
+      <h2>Bill check - teach your Twin</h2>
       <p className="muted">Enter your real electricity bill. Twin compares it with the prediction, shows accuracy, and calibrates future estimates to your home.</p>
       <div className="row"><span>Twin predicted monthly bill (Rs)</span>
         <input type="number" min="1" value={predicted} onChange={(e) => setPredicted(e.target.value)} /></div>

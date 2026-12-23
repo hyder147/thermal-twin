@@ -80,7 +80,7 @@ export default function LivingTwin({ result, mode, form }) {
         {peak&&homeKw>2&&<div className="tt-alert">⚠ <b>HIGH CONSUMPTION ALERT</b><br/>Peak tariff now. Switch heavy loads off first.</div>}
         <h3>💡 SWITCH THIS OFF FIRST</h3>
         {[...devices].sort((a,b)=>b.live-a.live).map((d,i)=><div className="tt-device" key={d.name}>
-          <div><b>{i+1}. {d.name} — {off[d.name]?'OFF':d.live.toLocaleString()+' W'}</b>
+          <div><b>{i+1}. {d.name} - {off[d.name]?'OFF':d.live.toLocaleString()+' W'}</b>
           <small>Est. Rs {Math.round(d.live/1000*rate*d.hrs*30).toLocaleString()}/mo</small></div>
           <button className={'tt-toggle'+(off[d.name]?' off':'')} onClick={()=>toggle(d.name)} aria-label={'Toggle '+d.name}><span/></button>
         </div>)}

@@ -6,9 +6,9 @@ const MODES = [
     desc:'AC cost, peak shifting, bill predictor, comfort, future solar payback.',
     connect:[
       'Automatic now: live weather + tariff by your location',
-      'Smart plug on AC / geyser — real usage + control (coming)',
-      'CT-clamp whole-home monitor — every watt, automatic (coming)',
-      'Real bill entry — Twin calibrates to your home'
+      'Smart plug on AC / geyser - real usage + control (coming)',
+      'CT-clamp whole-home monitor - every watt, automatic (coming)',
+      'Real bill entry - Twin calibrates to your home'
     ]
   },
   {
@@ -16,9 +16,9 @@ const MODES = [
     desc:'Panels + on-grid inverter. Generation vs usage, export waste, net-metering bill.',
     connect:[
       'Automatic now: live weather + satellite roof + tariff',
-      'On-grid inverter Wi-Fi account — Growatt / Solis / Huawei (coming)',
-      'CT clamp on solar + grid lines — real flow (coming)',
-      'Real bill entry — Twin calibrates to your home'
+      'On-grid inverter Wi-Fi account - Growatt / Solis / Huawei (coming)',
+      'CT clamp on solar + grid lines - real flow (coming)',
+      'Real bill entry - Twin calibrates to your home'
     ]
   },
   {
@@ -26,8 +26,8 @@ const MODES = [
     desc:'Full Twin: battery plan, load-shedding backup, peak coast, export control.',
     connect:[
       'Automatic now: live weather + satellite roof + tariff',
-      'Inverter Bluetooth — connect below and test your inverter',
-      'Inverter Wi-Fi / cloud account — itel and others (coming)',
+      'Inverter Bluetooth - connect below and test your inverter',
+      'Inverter Wi-Fi / cloud account - itel and others (coming)',
       'Battery BMS + real bill calibration'
     ]
   }

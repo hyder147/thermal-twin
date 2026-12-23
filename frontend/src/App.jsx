@@ -19,6 +19,7 @@ export default function App() {
   function changeMode(m) { setHomeMode(m); localStorage.setItem('tt_home_mode', m); if (m === 'none') update('solarKw', 0); else if (!form.solarKw) update('solarKw', 5) }
   const [coords, setCoords] = useState({ lat: 24.8607, lon: 67.0011 })
   const [satMsg, setSatMsg] = useState('')
+  const [page,setPage]=useState('home')
   async function simulate(nextForm = form) {
     const r = await fetch(API + '/simulate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(nextForm) })
     setResult(await r.json())
@@ -41,17 +42,18 @@ export default function App() {
   }
   return (
     <div className="app">
-      <h1>Thermal Twin</h1>
-      <p className="sub">Your home heat, solar, and bill — simulated before you spend.</p>
-      <AuthPanel api={API} />
-      <ModePanel mode={homeMode} onMode={changeMode} />
-      {homeMode !== 'none' && <BluetoothPanel />}
-      <PricingPanel api={API} />
-      <MyHomePanel api={API} form={form} />
-      <BillCheckPanel api={API} result={result} />
-      <ConnectDevicesPanel />
-      <AutoHousePanel />
-      <ReportPanel api={API} form={form} result={result} satellite={satellite} />
+      <header className="navbar">
+        <div className="brand"><img className="logo" src="/logo.webp" alt="Thermal Twin logo" /><div><h1>Thermal Twin</h1><p>Home heat, solar, bill - before you spend</p></div></div>
+      </header>
+      <nav className="tabs">
+        {[['home','Home'],['plan','Plan'],['devices','Devices'],['reports','Reports'],['account','Account']].map(([id,label])=>
+          <button key={id} className={page===id?'tab active':'tab'} onClick={()=>setPage(id)}>{label}</button>)}
+      </nav>
+      {page==='account' && <><AuthPanel api={API} /><PricingPanel api={API} /><MyHomePanel api={API} form={form} /></>}
+      {page==='home' && <><ModePanel mode={homeMode} onMode={changeMode} />{homeMode !== 'none' && <BluetoothPanel />}</>}
+      {page==='plan' && <BillCheckPanel api={API} result={result} />}
+      {page==='devices' && <><ConnectDevicesPanel /><AutoHousePanel /></>}
+      {page==='reports' && <ReportPanel api={API} form={form} result={result} satellite={satellite} />}
       <section>
         <label>Outdoor peak °C: {form.outdoorPeakC}</label>
         <input type="range" min="20" max="50" value={form.outdoorPeakC} onChange={e=>update('outdoorPeakC',e.target.value)} />
@@ -73,10 +75,10 @@ export default function App() {
           <section><small>Bill shock predictor</small><h2>Rs {Math.round(Math.max(0,result.dailyCostNormalRs)*30).toLocaleString()}</h2><p>Projected month bill, normal use</p></section>
           {homeMode === 'none'
             ? <section><small>Peak shifting saving</small><h2>Rs {result.dailySavingRs}/day</h2><p>Pre-cool off-peak, coast 6–10 PM peak tariff</p></section>
-            : <section><small>Solar waste meter</small><h2>{result.hours.reduce((a,h)=>a+Math.max(0,h.solarKwh),0).toFixed(1)} kWh</h2><p>Solar generated today — use it, don't export cheap</p></section>}
+            : <section><small>Solar waste meter</small><h2>{result.hours.reduce((a,h)=>a+Math.max(0,h.solarKwh),0).toFixed(1)} kWh</h2><p>Solar generated today - use it, don't export cheap</p></section>}
           <section><small>Comfort score</small><h2>{Math.max(70,100-Math.round(Math.abs(result.hours[20].indoorTwinC-26)*8))}/100</h2><p>Twin evening comfort while saving</p></section>
         </div>
-        {satellite && <section><h2>{homeMode === 'none' ? 'Satellite roof twin — your future solar potential' : 'Satellite roof twin'}</h2>
+        {satellite && <section><h2>{homeMode === 'none' ? 'Satellite roof twin - your future solar potential' : 'Satellite roof twin'}</h2>
           <div className="row"><span>Estimated roof</span><b>{satellite.estimatedRoofSqFt} sq ft</b></div>
           <div className="row"><span>Max solar on roof</span><b>{satellite.maxSolarKwOnRoof} kW</b></div>
           <div className="row"><span>Shade risk</span><b>{satellite.shadeRisk}</b></div>
@@ -119,7 +121,7 @@ export default function App() {
                 setSatMsg('Getting your location…')
                 navigator.geolocation.getCurrentPosition(
                   pos => { setCoords({ lat: Math.round(pos.coords.latitude * 10000) / 10000, lon: Math.round(pos.coords.longitude * 10000) / 10000 }); setSatMsg('Location updated from your GPS.') },
-                  () => setSatMsg('Location permission denied — showing Karachi default.'))
+                  () => setSatMsg('Location permission denied - showing Karachi default.'))
               }}>Use my location</button>
             {satellite.sourceUrl && <a href={satellite.sourceUrl} target="_blank" rel="noreferrer"
               style={{padding:'10px 16px',borderRadius:10,background:'#ffffff22',color:'inherit',fontWeight:600,textDecoration:'none'}}>Raw NASA data (technical)</a>}
@@ -166,9 +168,9 @@ export default function App() {
           <div className="row"><span>Battery 5 kWh</span><b>Peak shaving, load-shedding backup</b></div>
         </section>
         <section><h2>Smart alerts</h2>
-          <div className="row">Peak tariff starts 6 PM — coast mode ready</div>
-          <div className="row">Solar surplus at noon — run washing/pump</div>
-          <div className="row">AC usage higher than normal — service check suggested</div>
+          <div className="row">Peak tariff starts 6 PM - coast mode ready</div>
+          <div className="row">Solar surplus at noon - run washing/pump</div>
+          <div className="row">AC usage higher than normal - service check suggested</div>
           <div className="row">Sleep mode: comfort first, saving second</div>
         </section>
         <section><h2>Today schedule</h2>

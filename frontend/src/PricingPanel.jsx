@@ -39,7 +39,7 @@ export default function PricingPanel({ api }) {
       const data = await r.json().catch(() => ({}))
       if (!r.ok) throw new Error(data.error || 'Checkout failed')
       setCurrent(data)
-      setMsg(data.instructions || ('Reference ' + data.reference + ' — plan activates after payment confirmation.'))
+      setMsg(data.instructions || ('Reference ' + data.reference + ' - plan activates after payment confirmation.'))
     } catch (e) { setMsg(e.message) } finally { setBusy('') }
   }
 

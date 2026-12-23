@@ -92,3 +92,42 @@ li{line-height:1.7}
 .tt-saved{color:#15803d;font-weight:800}.tt-note{display:block;margin-top:12px;color:#64748b}
 @media(max-width:1150px){.tt-grid{grid-template-columns:1fr 1fr}.tt-house{grid-column:1/-1;order:-1}}
 @media(max-width:700px){.tt-grid{grid-template-columns:1fr}.tt-label{font-size:10px;padding:4px 6px}}
+
+/* Mobile fix */
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+img,canvas,svg{max-width:100%}
+@media (max-width:640px){
+  body{font-size:15px}
+  .app,main,#root>div{padding:12px !important}
+  h1{font-size:32px !important;line-height:1.1}
+  h2{font-size:22px !important;line-height:1.2}
+  .card,section{padding:14px !important;border-radius:16px !important;margin:12px 0 !important}
+  .grid{display:grid !important;grid-template-columns:1fr !important;gap:10px !important}
+  button,input,select{min-height:44px;font-size:16px}
+  input,select{width:100%}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{padding:10px 16px;border-radius:999px;border:1px solid #2dd4bf55;background:#0f172a;color:#e5e7eb;cursor:pointer}
+.tab.active{background:#14b8a6;color:#042f2e;font-weight:700}
+@media (max-width:640px){
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#020617ee;padding:10px;justify-content:space-around;margin:0}
+  .tab{flex:1;padding:12px 4px;font-size:13px}
+  .app{padding-bottom:90px !important}
+}
+
+.navbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(2,6,23,.82);border:1px solid #134e4a;border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#14b8a6,#38bdf8);color:#042f2e;font-weight:900}
+.navbar h1{font-size:28px;margin:0}
+.navbar p{margin:2px 0 0;opacity:.75;font-size:13px}
+.tabs{position:sticky;top:86px;z-index:55;background:rgba(2,6,23,.75);backdrop-filter:blur(12px);padding:8px;border-radius:999px;border:1px solid #1e293b}
+@media (max-width:640px){
+  .navbar{top:8px;padding:12px}
+  .navbar h1{font-size:22px}
+  .logo{width:40px;height:40px}
+  .tabs{top:auto}
+}
+.logo{object-fit:cover;background:transparent}

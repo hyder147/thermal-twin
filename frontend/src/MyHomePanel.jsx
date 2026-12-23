@@ -93,7 +93,7 @@ export default function MyHomePanel({ api, form }) {
       {homeId && <>
         <h3>Rooms</h3>
         {rooms.length === 0 ? <p style={{opacity:0.8}}>No rooms yet.</p> :
-          <ul>{rooms.map(r => <li key={r.id}>{r.name} — {r.size_sqft} sq ft, floor {r.floor}, {r.sun_exposure} sun{r.has_ac ? ', AC' : ''}</li>)}</ul>}
+          <ul>{rooms.map(r => <li key={r.id}>{r.name} - {r.size_sqft} sq ft, floor {r.floor}, {r.sun_exposure} sun{r.has_ac ? ', AC' : ''}</li>)}</ul>}
         <form onSubmit={addRoom} style={row}>
           <input style={input} required placeholder="Room name" value={room.name} onChange={e=>setRoom({...room,name:e.target.value})} />
           <input style={{...input,width:90}} type="number" value={room.sizeSqFt} onChange={e=>setRoom({...room,sizeSqFt:e.target.value})} />
@@ -108,7 +108,7 @@ export default function MyHomePanel({ api, form }) {
 
         <h3>Devices</h3>
         {devices.length === 0 ? <p style={{opacity:0.8}}>No devices yet.</p> :
-          <ul>{devices.map(d => <li key={d.id}>{d.name} — {d.type}, {d.power_watts}W, {d.control_method}{d.safety_locked ? ', safety locked' : ''}</li>)}</ul>}
+          <ul>{devices.map(d => <li key={d.id}>{d.name} - {d.type}, {d.power_watts}W, {d.control_method}{d.safety_locked ? ', safety locked' : ''}</li>)}</ul>}
         <form onSubmit={addDevice} style={row}>
           <input style={input} required placeholder="Device name" value={device.name} onChange={e=>setDevice({...device,name:e.target.value})} />
           <select style={input} value={device.type} onChange={e=>setDevice({...device,type:e.target.value})}>
