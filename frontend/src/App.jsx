@@ -54,6 +54,7 @@ export default function App() {
       {page==='plan' && <BillCheckPanel api={API} result={result} />}
       {page==='devices' && <><ConnectDevicesPanel /><AutoHousePanel /></>}
       {page==='reports' && <ReportPanel api={API} form={form} result={result} satellite={satellite} />}
+      {(page==='home'||page==='plan') && <>
       <section>
         <label>Outdoor peak °C: {form.outdoorPeakC}</label>
         <input type="range" min="20" max="50" value={form.outdoorPeakC} onChange={e=>update('outdoorPeakC',e.target.value)} />
@@ -186,6 +187,7 @@ export default function App() {
               </div>))}
           </div>
         </section>
+      </>}
       </>}
     </div>
   )
