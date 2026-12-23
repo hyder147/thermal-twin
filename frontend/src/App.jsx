@@ -10,6 +10,10 @@ import ModePanel from './ModePanel'
 import LivingTwin from './LivingTwin'
 import ConnectDevicesPanel from './ConnectDevicesPanel'
 import AutoHousePanel from './AutoHousePanel'
+import BillUploadPanel from './BillUploadPanel'
+import WhatsAppPlanPanel from './WhatsAppPlanPanel'
+import ProofPanel from './ProofPanel'
+import UrduVoicePanel from './UrduVoicePanel'
 const API = '/api'
 export default function App() {
   const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
@@ -51,7 +55,7 @@ export default function App() {
       </nav>
       {page==='account' && <><AuthPanel api={API} /><PricingPanel api={API} /><MyHomePanel api={API} form={form} /></>}
       {page==='home' && <><ModePanel mode={homeMode} onMode={changeMode} />{homeMode !== 'none' && <BluetoothPanel />}</>}
-      {page==='plan' && <BillCheckPanel api={API} result={result} />}
+      {page==='plan' && <><BillUploadPanel /><WhatsAppPlanPanel result={result} /><ProofPanel result={result} /><UrduVoicePanel result={result} /><BillCheckPanel api={API} result={result} /></>}
       {page==='devices' && <><ConnectDevicesPanel /><AutoHousePanel /></>}
       {page==='reports' && <ReportPanel api={API} form={form} result={result} satellite={satellite} />}
       {(page==='home'||page==='plan') && <>
