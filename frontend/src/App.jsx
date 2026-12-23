@@ -8,6 +8,8 @@ import BillCheckPanel from './BillCheckPanel'
 import BluetoothPanel from './BluetoothPanel'
 import ModePanel from './ModePanel'
 import LivingTwin from './LivingTwin'
+import ConnectDevicesPanel from './ConnectDevicesPanel'
+import AutoHousePanel from './AutoHousePanel'
 const API = '/api'
 export default function App() {
   const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
@@ -47,6 +49,8 @@ export default function App() {
       <PricingPanel api={API} />
       <MyHomePanel api={API} form={form} />
       <BillCheckPanel api={API} result={result} />
+      <ConnectDevicesPanel />
+      <AutoHousePanel />
       <ReportPanel api={API} form={form} result={result} satellite={satellite} />
       <section>
         <label>Outdoor peak °C: {form.outdoorPeakC}</label>
