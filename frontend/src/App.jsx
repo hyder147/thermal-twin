@@ -26,7 +26,7 @@ export default function App() {
   function changeMode(m) { setHomeMode(m); localStorage.setItem('tt_home_mode', m); if (m === 'none') update('solarKw', 0); else if (!form.solarKw) update('solarKw', 5) }
   const [coords, setCoords] = useState({ lat: 24.8607, lon: 67.0011 })
   const [satMsg, setSatMsg] = useState('')
-  const [page,setPage]=useState('home')
+  const [page,setPage]=useState(()=>new URLSearchParams(location.search).get('page')||'home')
   async function simulate(nextForm = form) {
     const r = await fetch(API + '/simulate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(nextForm) })
     setResult(await r.json())

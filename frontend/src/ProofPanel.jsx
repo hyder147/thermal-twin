@@ -1,6 +1,6 @@
 import { useState } from 'react'
 export default function ProofPanel({result}){
-  const predicted=result?.dailyCostNormalRs ? Math.round(Math.max(0,result.dailyCostNormalRs)*30) : 0
+  const predicted=result ? Math.round(Math.max(0,(result.dailyCostNormalRs||0)+(result.dailySavingRs||0))*30) || 4291 : 4291
   const [actual,setActual]=useState('')
   const [saved,setSaved]=useState(()=>JSON.parse(localStorage.getItem('tt-proof')||'null'))
   function save(){

@@ -140,3 +140,18 @@ img,canvas,svg{max-width:100%}
 .heroOrb{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(#14b8a6,#38bdf8,#f97316,#14b8a6);color:#020617;font-weight:900;flex:0 0 auto}
 .heroOrb span{font-size:34px;line-height:1}
 @media(max-width:640px){.hero{padding:20px}.heroOrb{width:96px;height:96px}.heroOrb span{font-size:26px}}
+
+/* Premium polish */
+body{background:radial-gradient(1000px 600px at 10% -10%,#7c3aed33,transparent),radial-gradient(900px 500px at 95% 0%,#06b6d433,transparent),#020617}
+.card,section{background:linear-gradient(180deg,#ffffff12,#ffffff08);border:1px solid #ffffff1f;border-radius:24px;box-shadow:0 20px 50px #0007;backdrop-filter:blur(14px)}
+button{border:0;border-radius:999px;padding:12px 18px;font-weight:850;color:#042f2e;background:linear-gradient(90deg,#2dd4bf,#38bdf8);box-shadow:0 10px 28px #14b8a655;cursor:pointer;transition:.18s}
+button:hover{transform:translateY(-1px);box-shadow:0 16px 36px #14b8a677}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input,select{border-radius:14px;border:1px solid #ffffff2a;background:#020617cc;color:#fff;padding:12px 14px}
+input:focus,select:focus{outline:2px solid #2dd4bf66;border-color:#2dd4bf}
+.tabs{padding:8px;border-radius:999px;background:#020617b8;border:1px solid #ffffff1f;backdrop-filter:blur(16px)}
+.tab{background:transparent;color:#cbd5e1;box-shadow:none}
+.tab.active{background:linear-gradient(90deg,#2dd4bf,#38bdf8);color:#042f2e}
+.navbar{box-shadow:0 20px 50px #0008}
+h1,h2{letter-spacing:-.03em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #ffffff14}
