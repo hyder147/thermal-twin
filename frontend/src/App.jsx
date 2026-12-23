@@ -4,18 +4,26 @@ import AuthPanel from './AuthPanel'
 import PricingPanel from './PricingPanel'
 import MyHomePanel from './MyHomePanel'
 import ReportPanel from './ReportPanel'
+import BillCheckPanel from './BillCheckPanel'
+import BluetoothPanel from './BluetoothPanel'
+import ModePanel from './ModePanel'
+import LivingTwin from './LivingTwin'
 const API = '/api'
 export default function App() {
   const [form, setForm] = useState({ outdoorPeakC:42, solarKw:5, acCount:2, peakRate:46.85, offPeakRate:34.53, exportRate:8.13, homeSizeSqFt:1500 })
   const [result, setResult] = useState(null)
   const [satellite, setSatellite] = useState(null)
+  const [homeMode, setHomeMode] = useState(localStorage.getItem('tt_home_mode') || 'hybrid')
+  function changeMode(m) { setHomeMode(m); localStorage.setItem('tt_home_mode', m); if (m === 'none') update('solarKw', 0); else if (!form.solarKw) update('solarKw', 5) }
+  const [coords, setCoords] = useState({ lat: 24.8607, lon: 67.0011 })
+  const [satMsg, setSatMsg] = useState('')
   async function simulate(nextForm = form) {
     const r = await fetch(API + '/simulate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(nextForm) })
     setResult(await r.json())
   }
   useEffect(() => {
-    fetch(API + '/satellite?homeSizeSqFt=' + form.homeSizeSqFt).then(r=>r.json()).then(setSatellite).catch(()=>{})
-  }, [form.homeSizeSqFt])
+    fetch(API + '/satellite?homeSizeSqFt=' + form.homeSizeSqFt + '&lat=' + coords.lat + '&lon=' + coords.lon).then(r=>r.json()).then(setSatellite).catch(()=>{})
+  }, [form.homeSizeSqFt, coords])
   useEffect(() => {
     fetch(API + '/weather').then(r=>r.json()).then(w=>{
       const temps = w.hourly?.temperature_2m?.slice(0,24) || []
@@ -34,8 +42,11 @@ export default function App() {
       <h1>Thermal Twin</h1>
       <p className="sub">Your home heat, solar, and bill — simulated before you spend.</p>
       <AuthPanel api={API} />
+      <ModePanel mode={homeMode} onMode={changeMode} />
+      {homeMode !== 'none' && <BluetoothPanel />}
       <PricingPanel api={API} />
       <MyHomePanel api={API} form={form} />
+      <BillCheckPanel api={API} result={result} />
       <ReportPanel api={API} form={form} result={result} satellite={satellite} />
       <section>
         <label>Outdoor peak °C: {form.outdoorPeakC}</label>
@@ -47,6 +58,7 @@ export default function App() {
         <label>Home size sq ft: {form.homeSizeSqFt}</label>
         <input type="range" min="600" max="4000" step="100" value={form.homeSizeSqFt} onChange={e=>update('homeSizeSqFt',e.target.value)} />
       </section>
+      <LivingTwin result={result} mode={homeMode} form={form} />
       {result && <>
         <div className="cards">
           <section><small>Normal day</small><h2>{result.dailyCostNormalRs < 0 ? 'Rs ' + Math.abs(result.dailyCostNormalRs) + ' credit' : 'Rs ' + result.dailyCostNormalRs}</h2></section>
@@ -55,14 +67,60 @@ export default function App() {
         </div>
         <div className="cards">
           <section><small>Bill shock predictor</small><h2>Rs {Math.round(Math.max(0,result.dailyCostNormalRs)*30).toLocaleString()}</h2><p>Projected month bill, normal use</p></section>
-          <section><small>Solar waste meter</small><h2>{result.hours.reduce((a,h)=>a+Math.max(0,h.solarKwh),0).toFixed(1)} kWh</h2><p>Solar generated today — use it, don't export cheap</p></section>
+          {homeMode === 'none'
+            ? <section><small>Peak shifting saving</small><h2>Rs {result.dailySavingRs}/day</h2><p>Pre-cool off-peak, coast 6–10 PM peak tariff</p></section>
+            : <section><small>Solar waste meter</small><h2>{result.hours.reduce((a,h)=>a+Math.max(0,h.solarKwh),0).toFixed(1)} kWh</h2><p>Solar generated today — use it, don't export cheap</p></section>}
           <section><small>Comfort score</small><h2>{Math.max(70,100-Math.round(Math.abs(result.hours[20].indoorTwinC-26)*8))}/100</h2><p>Twin evening comfort while saving</p></section>
         </div>
-        {satellite && <section><h2>Satellite roof twin</h2>
+        {satellite && <section><h2>{homeMode === 'none' ? 'Satellite roof twin — your future solar potential' : 'Satellite roof twin'}</h2>
           <div className="row"><span>Estimated roof</span><b>{satellite.estimatedRoofSqFt} sq ft</b></div>
           <div className="row"><span>Max solar on roof</span><b>{satellite.maxSolarKwOnRoof} kW</b></div>
           <div className="row"><span>Shade risk</span><b>{satellite.shadeRisk}</b></div>
           <div className="row"><span>Location</span><b>{satellite.latitude}, {satellite.longitude}</b></div>
+          {/* SAT_VERIFY_V1 */}
+          {satellite.solarIrradianceKwhM2Day != null && <div className="row"><span>NASA solar irradiance (annual avg)</span><b>{satellite.solarIrradianceKwhM2Day} kWh/m²/day</b></div>}
+          {satellite.avgTempC != null && <div className="row"><span>NASA avg temperature</span><b>{satellite.avgTempC}°C</b></div>}
+          <div className="row"><span>Source</span><b>{satellite.source || 'NASA POWER'}</b></div>
+          {satellite.fetchedAt && <div className="row"><span>Fetched</span><b>{new Date(satellite.fetchedAt).toLocaleString()}</b></div>}
+          {satellite.roofFormula && <p style={{opacity:0.8}}>{satellite.roofFormula}</p>}
+          {/* READABLE_VERIFY_V1 */}
+          {satellite.monthlyIrradiance && Object.keys(satellite.monthlyIrradiance).length > 0 && (
+            <details style={{marginTop:12}}>
+              <summary style={{cursor:'pointer',fontWeight:700}}>How to verify this satellite data</summary>
+              <p style={{opacity:0.85,lineHeight:1.6}}>These monthly values come from NASA POWER for your coordinates ({satellite.latitude}, {satellite.longitude}), satellite-derived climatology (MERRA2 + SYN1DEG, 2001–2025). Compare any month below with the raw NASA data link.</p>
+              <div style={{overflowX:'auto'}}>
+                <table style={{borderCollapse:'collapse',width:'100%',fontSize:14}}>
+                  <thead><tr>
+                    <th style={{textAlign:'left',padding:'6px 8px'}}>Month</th>
+                    <th style={{textAlign:'left',padding:'6px 8px'}}>Solar kWh/m²/day</th>
+                    <th style={{textAlign:'left',padding:'6px 8px'}}>Avg temp °C</th>
+                  </tr></thead>
+                  <tbody>
+                    {Object.keys(satellite.monthlyIrradiance).map(m => (
+                      <tr key={m}>
+                        <td style={{padding:'6px 8px',borderTop:'1px solid rgba(127,127,127,0.25)'}}>{m}</td>
+                        <td style={{padding:'6px 8px',borderTop:'1px solid rgba(127,127,127,0.25)'}}>{satellite.monthlyIrradiance[m]}</td>
+                        <td style={{padding:'6px 8px',borderTop:'1px solid rgba(127,127,127,0.25)'}}>{satellite.monthlyTemp ? satellite.monthlyTemp[m] : ''}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          )}
+          <div style={{display:'flex',flexWrap:'wrap',gap:10,marginTop:10}}>
+            <button style={{padding:'10px 16px',borderRadius:10,border:'none',cursor:'pointer',fontWeight:600}}
+              onClick={() => {
+                if (!navigator.geolocation) { setSatMsg('GPS not available in this browser.'); return }
+                setSatMsg('Getting your location…')
+                navigator.geolocation.getCurrentPosition(
+                  pos => { setCoords({ lat: Math.round(pos.coords.latitude * 10000) / 10000, lon: Math.round(pos.coords.longitude * 10000) / 10000 }); setSatMsg('Location updated from your GPS.') },
+                  () => setSatMsg('Location permission denied — showing Karachi default.'))
+              }}>Use my location</button>
+            {satellite.sourceUrl && <a href={satellite.sourceUrl} target="_blank" rel="noreferrer"
+              style={{padding:'10px 16px',borderRadius:10,background:'#ffffff22',color:'inherit',fontWeight:600,textDecoration:'none'}}>Raw NASA data (technical)</a>}
+          </div>
+          {satMsg && <p style={{marginTop:10}}>{satMsg}</p>}
         </section>}
         <section><h2>Home Twin heat map</h2>
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(130px,1fr))',gap:12}}>
