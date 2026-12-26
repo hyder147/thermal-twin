@@ -4,6 +4,28 @@
 
 Built for homes where electricity is expensive and summers are brutal: know what tomorrow will cost before it happens, and get a plan to pay less.
 
+## Screenshots
+
+### Home - your twin at a glance
+
+![Home](docs/screenshots/home.png)
+
+### Plan - pre-cool and shift loads
+
+![Plan](docs/screenshots/plan.png)
+
+### Devices - connect and control
+
+![Devices](docs/screenshots/devices.png)
+
+### Reports - predicted vs actual proof
+
+![Reports](docs/screenshots/reports.png)
+
+### Account - plans and activation
+
+![Account](docs/screenshots/account.png)
+
 ## What it does
 
 ### Simulate and predict
@@ -38,7 +60,7 @@ Built for homes where electricity is expensive and summers are brutal: know what
 
 ## How it fits together
 
-```
+```mermaid
 flowchart LR
     U[Homeowner] --> FE[React PWA<br/>3D twin, plan, proof]
     FE -->|REST API| BE[Spring Boot backend]
